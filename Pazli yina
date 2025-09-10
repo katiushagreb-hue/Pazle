@@ -1,0 +1,71 @@
+
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(PuzzlesApp());
+
+class PuzzlesApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Детские пазлы Yina',
+      home: MainPage(),
+    );
+  }
+}
+
+class MainPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Главная'),
+      ),
+      body: Center(
+        child: ElevatedButton(
+          child: Text('привет, это пазлы yina, нажми на меня'),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => PuzzlesPage()),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class PuzzlesPage extends StatelessWidget {
+  // Здесь можно добавить список пазлов
+  final List<String> puzzles = [
+    'Пазл 1',
+    'Пазл 2',
+    'Пазл 3',
+    // добавьте больше пазлов по желанию
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Выбор пазлов'),
+      ),
+      body: GridView.builder(
+        padding: EdgeInsets.all(10),
+        gridDelegate:
+            SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+        itemCount: puzzles.length,
+        itemBuilder: (context, index) {
+          return Card(
+            child: Center(
+              child: Text(puzzles[index]),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+```
